@@ -1,10 +1,10 @@
-## LUT - A simple CLI for creating and managing Solana Lookup Tables
+## LUT - A sitple CLI for creating and managing Trezoa Lookup Tables
 
 ## Commands
 
 ### Create
 
-Creates a new LUT using the default keypair in the Solana config file as the authority.
+Creates a new LUT using the default keypair in the Trezoa config file as the authority.
 
 ```bash
 lut create

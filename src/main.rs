@@ -3,13 +3,13 @@ use std::{fs::File, io::BufReader, str::FromStr};
 use anyhow::Result;
 use clap::Parser;
 use console::style;
-use solana_sdk::address_lookup_table::{
+use trezoa_sdk::address_lookup_table::{
     instruction::{
         close_lookup_table, create_lookup_table, deactivate_lookup_table, extend_lookup_table,
     },
     state::LOOKUP_TABLE_META_SIZE,
 };
-use solana_sdk::{pubkey::Pubkey, signer::Signer};
+use trezoa_sdk::{pubkey::Pubkey, signer::Signer};
 
 mod args;
 mod setup;
@@ -18,7 +18,7 @@ mod utils;
 use utils::send_transaction;
 
 fn main() -> Result<()> {
-    solana_logger::setup_with_default("error");
+    trezoa_logger::setup_with_default("error");
 
     let args = args::Args::parse();
 
@@ -46,7 +46,7 @@ fn create_lut() -> Result<()> {
         config.recent_slot,
     );
 
-    let tx = solana_sdk::transaction::Transaction::new_signed_with_payer(
+    let tx = trezoa_sdk::transaction::Transaction::new_signed_with_payer(
         &[ix],
         Some(&config.keypair.pubkey()),
         &[&config.keypair],

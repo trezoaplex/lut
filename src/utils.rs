@@ -1,10 +1,10 @@
 use anyhow::Result;
-use solana_sdk::{instruction::Instruction, signature::Signature, signer::Signer};
+use trezoa_sdk::{instruction::Instruction, signature::Signature, signer::Signer};
 
 use crate::setup::CliConfig;
 
 pub(crate) fn send_transaction(config: &CliConfig, ixes: &[Instruction]) -> Result<Signature> {
-    let tx = solana_sdk::transaction::Transaction::new_signed_with_payer(
+    let tx = trezoa_sdk::transaction::Transaction::new_signed_with_payer(
         ixes,
         Some(&config.keypair.pubkey()),
         &[&config.keypair],

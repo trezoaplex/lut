@@ -1,8 +1,8 @@
 use anyhow::{anyhow, Result};
 use dirs::{config_dir, home_dir};
 use serde::{Deserialize, Serialize};
-use solana_rpc_client::rpc_client::RpcClient;
-use solana_sdk::{
+use trezoa_rpc_client::rpc_client::RpcClient;
+use trezoa_sdk::{
     clock::Slot,
     hash::Hash,
     signature::{read_keypair_file, Keypair},
@@ -10,7 +10,7 @@ use solana_sdk::{
 use std::fs::File;
 
 #[derive(Debug, Deserialize, Serialize)]
-struct SolanaConfig {
+struct TrezoaConfig {
     pub json_rpc_url: String,
     pub keypair_path: String,
     pub commitment: String,
@@ -23,9 +23,9 @@ pub(crate) struct CliConfig {
     pub recent_slot: Slot,
 }
 
-impl CliConfig {
+itpl CliConfig {
     pub fn new() -> Result<Self> {
-        let config = parse_solana_config().expect("Couldn't find solana config");
+        let config = parse_trezoa_config().expect("Couldn't find trezoa config");
         let keypair = read_keypair_file(&config.keypair_path)
             .map_err(|_| anyhow!("Couldn't read keypair file"))?;
 
@@ -50,21 +50,21 @@ impl CliConfig {
     }
 }
 
-fn parse_solana_config() -> Option<SolanaConfig> {
+fn parse_trezoa_config() -> Option<TrezoaConfig> {
     let config_path = config_dir().expect("Couldn't find config dir");
 
-    let mut solana_config_path = config_path.join("solana").join("cli").join("config.yml");
+    let mut trezoa_config_path = config_path.join("trezoa").join("cli").join("config.yml");
 
-    if !solana_config_path.exists() {
-        solana_config_path = home_dir()
+    if !trezoa_config_path.exists() {
+        trezoa_config_path = home_dir()
             .expect("Couldn't find home directory")
             .join(".config")
-            .join("solana")
+            .join("trezoa")
             .join("cli")
             .join("config.yml");
     }
 
-    let config_file = File::open(solana_config_path).expect("Couldn't open config file");
+    let config_file = File::open(trezoa_config_path).expect("Couldn't open config file");
 
     serde_yaml::from_reader(&config_file).ok()
 }
