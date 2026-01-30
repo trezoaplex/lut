@@ -2809,7 +2809,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "trezoa-inline-spl"
+name = "trezoa-inline-tpl"
 version = "2.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "85b58f0f8965285c9a045945a4089030914d7198484e4754b087d4217afeff7c"
@@ -3167,7 +3167,7 @@ dependencies = [
  "serde_derive",
  "serde_json",
  "trezoa-account-decoder-client-types",
- "trezoa-inline-spl",
+ "trezoa-inline-tpl",
  "trezoa-sdk",
  "trezoa-transaction-status-client-types",
  "trezoa-version",
